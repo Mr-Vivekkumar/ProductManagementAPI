@@ -1,0 +1,58 @@
+Todo list 1 — Backend focus (MySQL)
+Set up project
+
+Initialize Node.js project, add Express, Sequelize, mysql2, dotenv, bcrypt, jsonwebtoken, multer, csv-parse/fast-csv, and exceljs.​
+
+Configure Sequelize for MySQL with dialect mysql and pool settings; add dev env variables.​
+
+Create Sequelize migrations and seeders folder structure; write README for setup.​
+
+Data modeling and migrations
+
+Define models: User (email unique, passwordHash), Category (name unique, uuid), Product (name, imageUrl, price DECIMAL, uuid, categoryId).​
+
+Create associations: Product.belongsTo(Category), Category.hasMany(Product).​
+
+Run migrations and seed an initial admin user via seeder.​
+
+Auth and security
+
+Implement login route issuing JWT; add auth middleware; restrict user creation to admin role.​
+
+Add validation, basic rate-limiting on auth/upload, and CORS settings.​
+
+CRUD APIs
+
+Users: admin-only POST/GET/PATCH/DELETE for basic admin management.​
+
+Categories: full CRUD with unique name constraint and UUID generation.​
+
+Products: full CRUD with category linkage and image URL field.​
+
+Product list API (pagination/sort/search)
+
+Route: GET /products?offset=&limit=&sort=price&order=asc|desc&search=&category=. ​
+
+Use Sequelize findAndCountAll with distinct: true when includes are present; apply Op.like (MySQL) for case-insensitive searches; include Category for category name filter; order by price.​
+
+File handling
+
+Configure Multer diskStorage for product images and bulk CSV uploads; store URL references in DB.​
+
+Bulk upload (CSV)
+
+POST /products/bulk-upload: accept multipart file; stream-parse CSV; validate rows; batch inserts/upserts in transactions to control memory; return {jobId}; optional in-memory/DB progress tracking + GET /jobs/:jobId.​
+
+Reports export
+
+GET /products/export.csv: stream CSV directly to response with Content-Disposition attachment to avoid timeouts.​
+
+GET /products/export.xlsx: exceljs streaming WorkbookWriter; recommend CSV for very large datasets.​
+
+Postman collection
+
+Provide environments (local/example prod), variables (baseUrl, jwt), example requests for CRUD, pagination/sort/search, bulk upload, and exports with example responses, plus documentation.​
+
+Documentation
+
+README with setup, env variables, migration/seed steps, run scripts, and notes on MySQL collations (ensure name fields use case-insensitive collation for LIKE).
